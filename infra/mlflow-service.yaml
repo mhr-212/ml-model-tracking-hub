@@ -1,0 +1,46 @@
+---
+# ============================================================
+# infra/mlflow-service.yaml — MLflow Service
+# ============================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlflow
+  namespace: mlops
+  labels:
+    app: mlflow
+    component: tracking-server
+spec:
+  selector:
+    app: mlflow
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+      name: http
+  type: LoadBalancer   # Use ClusterIP + Ingress for production
+
+---
+# ============================================================
+# infra/mlflow-ingress.yaml — Optional Ingress
+# ============================================================
+# Uncomment if using nginx-ingress or similar
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: mlflow-ingress
+#   namespace: mlops
+#   annotations:
+#     nginx.ingress.kubernetes.io/rewrite-target: /
+# spec:
+#   rules:
+#     - host: mlflow.yourdomain.com
+#       http:
+#         paths:
+#           - path: /
+#             pathType: Prefix
+#             backend:
+#               service:
+#                 name: mlflow
+#                 port:
+#                   number: 5000

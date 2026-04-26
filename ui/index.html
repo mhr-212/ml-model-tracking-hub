@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLOps Intelligence Hub</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo-box">
+                <i class="fa-solid fa-atom pulse-icon"></i>
+                <h2>MLOps<span class="accent-text">Hub</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-vial"></i> Experiments
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-cube"></i> Model Registry
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-bell"></i> Alerts
+                </a>
+            </nav>
+            
+            <div class="system-status">
+                <div class="status-indicator"></div>
+                <span>MLflow Connected</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="search-bar glass-panel">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search experiments, models, or runs...">
+                </div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=64ffda&color=0a192f&rounded=true" alt="User Avatar">
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- KPI Cards -->
+                <div class="kpi-card glass-panel fade-in" style="animation-delay: 0.1s;">
+                    <div class="kpi-header">
+                        <i class="fa-solid fa-bolt icon-accent"></i>
+                        <h3>Active Runs</h3>
+                    </div>
+                    <div class="kpi-value" id="active-runs-val">24</div>
+                    <div class="kpi-trend positive"><i class="fa-solid fa-arrow-up"></i> 12% vs last week</div>
+                </div>
+
+                <div class="kpi-card glass-panel fade-in" style="animation-delay: 0.2s;">
+                    <div class="kpi-header">
+                        <i class="fa-solid fa-crown icon-accent"></i>
+                        <h3>Production Models</h3>
+                    </div>
+                    <div class="kpi-value" id="prod-models-val">8</div>
+                    <div class="kpi-trend positive"><i class="fa-solid fa-arrow-up"></i> 1 new deployed</div>
+                </div>
+
+                <div class="kpi-card glass-panel fade-in" style="animation-delay: 0.3s;">
+                    <div class="kpi-header">
+                        <i class="fa-solid fa-triangle-exclamation icon-warn"></i>
+                        <h3>Recent Alerts</h3>
+                    </div>
+                    <div class="kpi-value" id="alerts-val">2</div>
+                    <div class="kpi-trend negative"><i class="fa-solid fa-arrow-up"></i> Needs attention</div>
+                </div>
+
+                <!-- Main Chart Area -->
+                <div class="chart-container glass-panel fade-in" style="animation-delay: 0.4s;">
+                    <div class="chart-header">
+                        <h2>Model Performance Trends</h2>
+                        <div class="chart-controls">
+                            <select id="metric-select">
+                                <option value="accuracy">Accuracy</option>
+                                <option value="f1_score">F1 Score</option>
+                                <option value="rmse">RMSE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <!-- We use a placeholder for the chart. In a real app we'd mount Chart.js or Plotly here -->
+                        <div class="mock-chart">
+                            <div class="bar" style="height: 60%;" title="Run 1"></div>
+                            <div class="bar" style="height: 80%;" title="Run 2"></div>
+                            <div class="bar" style="height: 65%;" title="Run 3"></div>
+                            <div class="bar" style="height: 95%;" title="Run 4"></div>
+                            <div class="bar" style="height: 85%;" title="Run 5"></div>
+                            <div class="bar" style="height: 100%;" title="Run 6"></div>
+                            <div class="bar" style="height: 70%;" title="Run 7"></div>
+                            <div class="bar" style="height: 90%;" title="Run 8"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Table -->
+                <div class="table-container glass-panel fade-in" style="animation-delay: 0.5s;">
+                    <h2>Recent Experiment Leaderboard</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Experiment</th>
+                                <th>Accuracy</th>
+                                <th>Stage</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Populated by app.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

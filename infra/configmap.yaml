@@ -1,0 +1,17 @@
+---
+# ============================================================
+# infra/configmap.yaml — MLflow ConfigMap
+# ============================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mlflow-config
+  namespace: mlops
+  labels:
+    app: mlflow
+    component: tracking-server
+    managed-by: kubectl
+data:
+  MLFLOW_ARTIFACT_ROOT: "/mlflow/artifacts"
+  MLFLOW_WORKERS: "4"
+  LOG_LEVEL: "INFO"
